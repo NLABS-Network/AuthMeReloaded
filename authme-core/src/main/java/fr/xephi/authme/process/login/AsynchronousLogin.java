@@ -27,6 +27,7 @@ import fr.xephi.authme.service.BukkitService;
 import fr.xephi.authme.service.CommonService;
 import fr.xephi.authme.service.DialogStateService;
 import fr.xephi.authme.service.DialogWindowService;
+import fr.xephi.authme.service.GeoIpService;
 import fr.xephi.authme.service.SessionService;
 import fr.xephi.authme.service.bungeecord.BungeeSender;
 import fr.xephi.authme.service.bungeecord.MessageType;
@@ -86,6 +87,9 @@ public class AsynchronousLogin implements AsynchronousProcess {
 
     @Inject
     private SessionService sessionService;
+
+    @Inject
+    private GeoIpService geoIpService;
 
     @Inject
     private BungeeSender bungeeSender;
@@ -326,6 +330,7 @@ public class AsynchronousLogin implements AsynchronousProcess {
             auth.setRealName(player.getName());
             auth.setLastLogin(System.currentTimeMillis());
             auth.setLastIp(ip);
+            auth.setLastLoginCountry(geoIpService.getCountryCode(ip));
             dataSource.updateSession(auth);
 
             // TODO: send an update when a messaging service will be implemented (SESSION)
@@ -336,6 +341,8 @@ public class AsynchronousLogin implements AsynchronousProcess {
             tempbanManager.resetCount(ip, name);
 
             service.send(player, MessageKey.LOGIN_SUCCESS);
+
+            dataSource.logSession(auth);
 
             // Other auths
             List<String> auths = dataSource.getAllAuthsByIp(auth.getLastIp());

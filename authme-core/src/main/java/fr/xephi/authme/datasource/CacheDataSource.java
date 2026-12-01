@@ -324,4 +324,9 @@ public class CacheDataSource implements DataSource, SqlConnectionSource {
         }
     }
 
+    @Override
+    public void logSession(PlayerAuth auth) {
+        source.logSession(auth);
+    }
+
 }

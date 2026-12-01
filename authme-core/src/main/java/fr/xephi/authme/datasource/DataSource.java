@@ -300,4 +300,11 @@ public interface DataSource extends Reloadable {
     default void refreshCache(String playerName) {
     }
 
+    /**
+     * Logs a successful player login session to an external/core activity store.
+     *
+     * @param auth the PlayerAuth object with the latest login metadata
+     */
+    void logSession(PlayerAuth auth);
+
 }

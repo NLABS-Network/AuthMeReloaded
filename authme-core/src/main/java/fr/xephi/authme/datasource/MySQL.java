@@ -499,6 +499,7 @@ public class MySQL extends AbstractSqlDataSource implements SqlConnectionSource 
         UUID premiumUuid = col.PREMIUM_UUID.isEmpty()
             ? null : UuidUtils.parseUuidSafely(row.getString(col.PREMIUM_UUID));
         return PlayerAuth.builder()
+            .id((long) row.getInt(col.ID))
             .name(row.getString(col.NAME))
             .realName(row.getString(col.REAL_NAME))
             .password(row.getString(col.PASSWORD), salt)
@@ -518,5 +519,23 @@ public class MySQL extends AbstractSqlDataSource implements SqlConnectionSource 
             .uuid(uuid)
             .premiumUuid(premiumUuid)
             .build();
+    }
+
+    /**
+     * Logs the session info to the core database activity table.
+     *
+     * @param auth the user profile to log
+     */
+    @Override
+    public void logSession(PlayerAuth auth) {
+        String sql = "INSERT INTO `activities`(`type`, `user_id`, `ip`, `country`) VALUES (1,?,?,?)";
+        try (Connection con = getConnection(); PreparedStatement pst = con.prepareStatement(sql)) {
+            pst.setLong(1, auth.getId() != null ? auth.getId() : 0);
+            pst.setString(2, auth.getLastIp());
+            pst.setString(3, auth.getLastLoginCountry());
+            pst.execute();
+        } catch (SQLException ex) {
+            logSqlException(ex);
+        }
     }
 }

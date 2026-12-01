@@ -185,4 +185,9 @@ public abstract class AbstractSqlDataSource implements DataSource {
     }
 
     abstract String getJdbcUrl(String host, String port, String database);
+
+    @Override
+    public void logSession(PlayerAuth auth) {
+        // Optional extension point for deployments with an external activity table.
+    }
 }
