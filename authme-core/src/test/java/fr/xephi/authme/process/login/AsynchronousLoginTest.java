@@ -22,6 +22,7 @@ import fr.xephi.authme.service.CancellableTask;
 import fr.xephi.authme.service.CommonService;
 import fr.xephi.authme.service.DialogStateService;
 import fr.xephi.authme.service.DialogWindowService;
+import fr.xephi.authme.service.GeoIpService;
 import fr.xephi.authme.service.SessionService;
 import fr.xephi.authme.service.bungeecord.BungeeSender;
 import fr.xephi.authme.settings.properties.DatabaseSettings;
@@ -85,6 +86,8 @@ class AsynchronousLoginTest {
     private TempbanManager tempbanManager;
     @Mock
     private SessionService sessionService;
+    @Mock
+    private GeoIpService geoIpService;
     @Mock
     private BungeeSender bungeeSender;
     @Mock
